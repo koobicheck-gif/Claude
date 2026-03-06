@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Roof Inspection | Roof Repair Partners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #1a365d;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #f6ad55;
+        }
+
+        .phone-header {
+            background: #f6ad55;
+            color: #1a365d;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .phone-header:hover {
+            background: #ed8936;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f6ad55;
+            color: #1a365d;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #f7fafc;
+            padding: 50px 20px;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1a365d;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f6ad55;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #f6ad55;
+            color: #1a365d;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ed8936;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a365d;
+            font-size: 2rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: #ebf4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+
+        .benefit-card h3 {
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            color: #718096;
+        }
+
+        /* Trust Section */
+        .trust {
+            background: #1a365d;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .trust h2 {
+            margin-bottom: 30px;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .trust-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 20px 30px;
+            border-radius: 10px;
+        }
+
+        .trust-badge .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f6ad55;
+        }
+
+        .trust-badge .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 20px;
+            background: #f7fafc;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a365d;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: #f6ad55;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            color: #4a5568;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        /* Services */
+        .services {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a365d;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .service-item {
+            background: #ebf4ff;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: #1a365d;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: #1a365d;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .cta p {
+            color: #744210;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .cta-phone {
+            display: inline-block;
+            background: #1a365d;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cta-phone:hover {
+            background: #2c5282;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a365d;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #f6ad55;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-badges {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .phone-header {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .cta-phone {
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Roof Repair <span>Partners</span></div>
+            <a href="tel:555-123-4567" class="phone-header">Call (555) 123-4567</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="badge">LIMITED TIME OFFER</span>
+        <h1>Get Your FREE Professional<br>Roof Inspection Today</h1>
+        <p class="hero-subtitle">Protect your home before small problems become expensive repairs</p>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>Schedule Your Free Inspection</h2>
+            <p class="form-subtitle">No obligation. Takes just 30 minutes.</p>
+
+            <form id="lead-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="John Smith">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Property Address *</label>
+                    <input type="text" id="address" name="address" required placeholder="123 Main St, City, State">
+                </div>
+
+                <div class="form-group">
+                    <label for="issue">What's your concern?</label>
+                    <select id="issue" name="issue">
+                        <option value="">Select an option...</option>
+                        <option value="leak">Roof is leaking</option>
+                        <option value="storm">Storm damage</option>
+                        <option value="age">Roof is getting old</option>
+                        <option value="inspection">Just want an inspection</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Get My Free Inspection</button>
+
+                <p class="form-note">We'll call you within 1 hour to schedule your appointment.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <h2>Why Choose Roof Repair Partners?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">&#128337;</div>
+                <h3>Same-Day Response</h3>
+                <p>We respond to every inquiry within hours, not days. Emergency service available 24/7.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">&#128176;</div>
+                <h3>Honest, Fair Pricing</h3>
+                <p>No hidden fees or surprise charges. We provide detailed, transparent estimates.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">&#128736;</div>
+                <h3>Expert Craftsmanship</h3>
+                <p>Licensed, insured, and certified. We stand behind every job with a written warranty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust">
+        <h2>Trusted by Homeowners Like You</h2>
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <div class="number">500+</div>
+                <div class="label">Roofs Repaired</div>
+            </div>
+            <div class="trust-badge">
+                <div class="number">4.9</div>
+                <div class="label">Star Rating</div>
+            </div>
+            <div class="trust-badge">
+                <div class="number">15+</div>
+                <div class="label">Years Experience</div>
+            </div>
+            <div class="trust-badge">
+                <div class="number">100%</div>
+                <div class="label">Satisfaction Guarantee</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"They came out the same day I called. Found a small leak I didn't even know about and fixed it quickly. Fair price, great work!"</p>
+                <div class="testimonial-author">- Sarah M., Homeowner</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"After the storm, they helped us navigate our insurance claim and made the whole process painless. Highly recommend!"</p>
+                <div class="testimonial-author">- Mike & Linda T., Homeowners</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>"Professional from start to finish. They showed me photos of everything they found and explained all my options. No pressure at all."</p>
+                <div class="testimonial-author">- James R., Homeowner</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <h2>Our Roofing Services</h2>
+        <div class="services-list">
+            <div class="service-item">Roof Leak Repair</div>
+            <div class="service-item">Storm Damage Repair</div>
+            <div class="service-item">Shingle Replacement</div>
+            <div class="service-item">Roof Inspections</div>
+            <div class="service-item">Gutter Repair</div>
+            <div class="service-item">Flashing Repair</div>
+            <div class="service-item">Emergency Tarping</div>
+            <div class="service-item">Full Roof Replacement</div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Protect Your Home?</h2>
+        <p>Don't wait for a small problem to become a big expense.</p>
+        <a href="tel:555-123-4567" class="cta-phone">Call (555) 123-4567</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Roof Repair <span>Partners</span></div>
+            <p>Serving [Your City] and surrounding areas</p>
+            <p>Licensed | Bonded | Insured</p>
+            <div class="footer-badges">
+                <span class="footer-badge">GAF Certified</span>
+                <span class="footer-badge">BBB A+ Rated</span>
+                <span class="footer-badge">Owens Corning Preferred</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form handling
+        document.getElementById('lead-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // Here you would send to your backend/CRM
+            console.log('Lead submitted:', data);
+
+            // Show success message
+            this.innerHTML = `
+                <div style="text-align: center; padding: 40px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">&#9989;</div>
+                    <h2 style="color: #1a365d; margin-bottom: 15px;">Thank You!</h2>
+                    <p style="color: #718096;">We received your request and will call you within 1 hour to schedule your free inspection.</p>
+                </div>
+            `;
+
+            // Scroll to form
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
